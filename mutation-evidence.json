@@ -1,0 +1,113 @@
+{
+  "recordedAt": "2026-12-17T13:28:15.192Z",
+  "baselineArtifactSha256": "9c857994171926810298dcd9fb26804d64910a8ae79df1d6dea733aaeedc08b7",
+  "mutants": [
+    {
+      "name": "Eval_pk multiplies by G^-1(B_a) instead of G^-1(-B_a)",
+      "files": [
+        "src/abe/eval.ts"
+      ],
+      "owner": "both sides agree on every B_w",
+      "killed": true
+    },
+    {
+      "name": "Eval_ct decomposes B_a instead of -B_a",
+      "files": [
+        "src/abe/eval.ts"
+      ],
+      "owner": "both sides agree on every B_w",
+      "killed": true
+    },
+    {
+      "name": "Eval_ct drops the v_b scaling of c_a",
+      "files": [
+        "src/abe/eval.ts"
+      ],
+      "owner": "both sides agree on every B_w",
+      "killed": true
+    },
+    {
+      "name": "NOT/constant shift drops -cG on the public side",
+      "files": [
+        "src/abe/eval.ts"
+      ],
+      "owner": "the constant shift is public-key only",
+      "killed": true
+    },
+    {
+      "name": "Dec skips the f(x) != 0 early return",
+      "files": [
+        "src/abe/bgg.ts"
+      ],
+      "owner": "Dec returns ⊥ before any arithmetic",
+      "killed": true
+    },
+    {
+      "name": "rounding threshold inverted",
+      "files": [
+        "src/abe/bgg.ts"
+      ],
+      "owner": "the message comes back bit for bit",
+      "killed": true
+    },
+    {
+      "name": "sampler made deterministic (no perturbation, plain bits, zero bottom block)",
+      "files": [
+        "src/lwe/trapdoor.ts",
+        "src/abe/bgg.ts"
+      ],
+      "owner": "two keys for one f differ",
+      "killed": true
+    },
+    {
+      "name": "Challenge: any matching vector wins",
+      "files": [
+        "src/challenge/parity-build.ts"
+      ],
+      "owner": "rejects a target vector that did not decrypt",
+      "killed": true
+    },
+    {
+      "name": "Challenge: incomplete sweep accepted",
+      "files": [
+        "src/challenge/parity-build.ts"
+      ],
+      "owner": "rejects an incomplete sweep",
+      "killed": true
+    },
+    {
+      "name": "page: key target uses D + B_f R_bot",
+      "files": [
+        "src/abe/bgg.ts"
+      ],
+      "owner": "every preset: truth set, depth",
+      "killed": true
+    },
+    {
+      "name": "page: decrypt exhibit encrypts under the wrong attributes",
+      "files": [
+        "src/main.ts"
+      ],
+      "owner": "every x is decrypted or refused as the policy says",
+      "killed": true
+    },
+    {
+      "name": "page: ladder variants swapped",
+      "files": [
+        "src/main.ts"
+      ],
+      "owner": "the deep wire first stays within budget",
+      "killed": true
+    },
+    {
+      "name": "page: binding attempt uses a key for g",
+      "files": [
+        "src/main.ts"
+      ],
+      "owner": "is blocked; B_g differs from B_f",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "allKilled": true
+}
