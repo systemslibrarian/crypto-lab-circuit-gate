@@ -1,0 +1,166 @@
+{
+  "checkedUtc": "2026-12-21T15:21:21.829179+00:00",
+  "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
+  "sectionSelector": "#lecture-reading",
+  "displayOrder": [
+    "CL635",
+    "CL15494",
+    "CL9906",
+    "CL10320",
+    "EP2013-0337"
+  ],
+  "records": [
+    {
+      "doi": "10.1007/978-3-642-55220-5_30",
+      "crossrefDoi": "10.1007/978-3-642-55220-5_30",
+      "title": "Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits",
+      "crossrefTitle": [
+        "Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Dan Boneh",
+        "Craig Gentry",
+        "Sergey Gorbunov",
+        "Shai Halevi",
+        "Valeria Nikolaenko",
+        "Gil Segev",
+        "Vinod Vaikuntanathan",
+        "Dhinakaran Vinayagamurthy"
+      ],
+      "year": 2014,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2014
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – EUROCRYPT 2014",
+      "crossrefPages": "533-556",
+      "officialSource": "https://doi.org/10.1007/978-3-642-55220-5_30",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-55220-5_30",
+      "catalogId": "CL635",
+      "catalogRowAtCheck": 757,
+      "sourcePaperId": "CL635",
+      "displayCitation": "Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556",
+      "catalogTitleAtCheck": "Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE, and Compact Garbled Circuits"
+    },
+    {
+      "doi": "10.1007/978-3-642-13190-5_28",
+      "crossrefDoi": "10.1007/978-3-642-13190-5_28",
+      "title": "Efficient Lattice (H)IBE in the Standard Model",
+      "crossrefTitle": [
+        "Efficient Lattice (H)IBE in the Standard Model"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Shweta Agrawal",
+        "Dan Boneh",
+        "Xavier Boyen"
+      ],
+      "year": 2010,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2010
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – EUROCRYPT 2010",
+      "crossrefPages": "553-572",
+      "officialSource": "https://doi.org/10.1007/978-3-642-13190-5_28",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-13190-5_28",
+      "catalogId": "CL15494",
+      "catalogRowAtCheck": 39971,
+      "sourcePaperId": "CL15494",
+      "displayCitation": "Shweta Agrawal, Dan Boneh and Xavier Boyen, “Efficient Lattice (H)IBE in the Standard Model,” Lecture Notes in Computer Science, 2010, pp. 553–572",
+      "catalogTitleAtCheck": "Efficient Lattice (H)IBE in the Standard Model"
+    },
+    {
+      "doi": "10.1007/978-3-642-29011-4_41",
+      "crossrefDoi": "10.1007/978-3-642-29011-4_41",
+      "title": "Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller",
+      "crossrefTitle": [
+        "Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Daniele Micciancio",
+        "Chris Peikert"
+      ],
+      "year": 2012,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2012
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – EUROCRYPT 2012",
+      "crossrefPages": "700-718",
+      "officialSource": "https://doi.org/10.1007/978-3-642-29011-4_41",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-29011-4_41",
+      "catalogId": "CL9906",
+      "catalogRowAtCheck": 10171,
+      "sourcePaperId": "CL9906",
+      "displayCitation": "Daniele Micciancio and Chris Peikert, “Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller,” Lecture Notes in Computer Science, 2012, pp. 700–718",
+      "catalogTitleAtCheck": "Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller"
+    },
+    {
+      "doi": "10.1145/1374376.1374407",
+      "crossrefDoi": "10.1145/1374376.1374407",
+      "title": "Trapdoors for hard lattices and new cryptographic constructions",
+      "crossrefTitle": [
+        "Trapdoors for hard lattices and new cryptographic constructions"
+      ],
+      "crossrefSubtitle": [],
+      "authors": [
+        "Craig Gentry",
+        "Chris Peikert",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2008,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2008,
+            5,
+            17
+          ]
+        ]
+      },
+      "publisher": "ACM",
+      "venue": "Proceedings of the fortieth annual ACM symposium on Theory of computing",
+      "crossrefPages": "197-206",
+      "officialSource": "https://doi.org/10.1145/1374376.1374407",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/1374376.1374407",
+      "catalogId": "CL10320",
+      "catalogRowAtCheck": 33733,
+      "sourcePaperId": "CL10320",
+      "displayCitation": "Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206"
+    }
+  ],
+  "otherReferences": [
+    {
+      "title": "Attribute-Based Encryption for Circuits",
+      "authors": [
+        "Sergey Gorbunov",
+        "Vinod Vaikuntanathan",
+        "Hoeteck Wee"
+      ],
+      "year": 2013,
+      "identifier": "IACR ePrint 2013/337",
+      "catalogId": "EP2013-0337",
+      "catalogRowAtCheck": 15810,
+      "sourcePaperId": "EP2013-0337",
+      "officialSource": "https://eprint.iacr.org/2013/337",
+      "displayCitation": "Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013",
+      "citation": "Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013",
+      "noDoiReason": "The selected archive edition is cited by report number. Related conference and journal DOIs identify their own editions."
+    }
+  ]
+}
