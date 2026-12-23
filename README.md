@@ -74,8 +74,8 @@ for one page session; there is no backend.
    attribute vectors; it wins only if exactly the 8 odd-parity vectors decrypt. The starter
    computes parity correctly and loses on noise; a balanced tree wins.
 
-**Further reading** follows the exhibits: five works mapped to the exhibits they support, DOIs
-checked against Crossref on 2026-12-17.
+**Further reading** follows the exhibits: eight works, each labelled with the exhibits it supports
+(listed under [Further Reading](#further-reading) below).
 
 ## When to Use It
 
@@ -137,13 +137,34 @@ npm run test:python
 cd python && python3 run_game.py solutions/tree.py --trials 3
 ```
 
+## Further Reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Attributes become matrices, One gate at a time, Build a policy circuit, Decrypt, Pick your own circuit, and collude, The depth budget, Two papers, two conventions, What this is not, Challenge.** Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556. [doi:10.1007/978-3-642-55220-5_30](https://doi.org/10.1007/978-3-642-55220-5_30). Attributes become matrices: Section 4.4 gives Enc: the matrix H, the error e built from e0 and the ±1 matrices S_i, and why the S_i are there. One gate at a time: Section 4.2, equations (5) to (10), give Eval_pk and Eval_ct for weighted sums and products; note which input’s ciphertext is multiplied by R_j. Build a policy circuit: Section 4.4’s Keygen samples R_f with (A | B_f) R_f = D; Lemma 2.8 part 1 names that sampler SampleRight. Decrypt: Section 4.4’s Dec outputs ⊥ when f(x) ≠ 0 and otherwise rounds c_out − R_fᵀ(c_in | c_f). Pick your own circuit, and collude: Section 1.1 explains why a key for the public key 0 alone would be completely insecure, and how binding the key to B_f fixes it. The depth budget: Section 1.1 and Lemmas 4.4 and 4.5 give the noise growth per gate and the requirement on q/B as a function of depth. Two papers, two conventions: Section 1 compares key sizes: one 2m × m matrix, O(d²) in the depth, against O(d²s) for earlier circuit ABE. What this is not: Theorem 4.8 is the selective-security statement this lab does not re-prove. Challenge: Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts.
+- **Build a policy circuit.** Shweta Agrawal, Dan Boneh and Xavier Boyen, “Efficient Lattice (H)IBE in the Standard Model,” Lecture Notes in Computer Science, 2010, pp. 553–572. [doi:10.1007/978-3-642-13190-5_28](https://doi.org/10.1007/978-3-642-13190-5_28). Build a policy circuit: Sections 4.1 and 4.2 define SampleLeft and SampleRight; their SampleLeft uses the trapdoor of the left block, the operation BGG+14 call SampleRight.
+- **Build a policy circuit.** Daniele Micciancio and Chris Peikert, “Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller,” Lecture Notes in Computer Science, 2012, pp. 700–718. [doi:10.1007/978-3-642-29011-4_41](https://doi.org/10.1007/978-3-642-29011-4_41). Build a policy circuit: Sections 4 and 5 give the gadget G, the trapdoor A = [Abar | G − Abar R], and preimage sampling with a perturbation.
+- **Build a policy circuit.** Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206. [doi:10.1145/1374376.1374407](https://doi.org/10.1145/1374376.1374407). Build a policy circuit: The abstract and introduction: the Gaussian sampler’s output distribution is oblivious to the particular basis it was given, the property that stops sampled keys from revealing the trapdoor.
+- **Build a policy circuit.** Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17). Build a policy circuit: Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped, as its title says; read it beside this exhibit’s second key, whose text warns that a deterministic inversion of the trapdoor would give the same key every time and leak the trapdoor, and beside the Gentry, Peikert and Vaikuntanathan entry above, whose sampler’s output does not depend on the basis it was given.
+- **The depth budget, Challenge.** Zvika Brakerski and Vinod Vaikuntanathan, “Lattice-Based FHE as Secure as PKE,” Proceedings of the 5th Conference on Innovations in Theoretical Computer Science, 2014, pp. 1–12. [doi:10.1145/2554797.2554799](https://doi.org/10.1145/2554797.2554799). The depth budget: Bases leveled fully homomorphic encryption on essentially the lattice hardness that ordinary lattice public-key encryption needs, using noise-bounded sequential evaluation of high fan-in operations, circuit sequentialization with Barrington’s theorem and dimension-modulus reduction; read it after this exhibit’s ladder, where the order in which wires enter each product, not the depth alone, decides whether the noise passes q/4. Challenge: The paper arranges whole computations so that their noise stays bounded; the Challenge asks the same of a four-input parity circuit.
+- **Two papers, two conventions.** Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013. [Official source (no DOI)](https://eprint.iacr.org/2013/337). Two papers, two conventions: The first ABE for all polynomial-size circuits; keys decrypt when P(ind) = 1. Published at STOC 2013 (doi:10.1145/2488608.2488677) and in J. ACM in 2015 (doi:10.1145/2824233); this note was written from the ePrint copy.
+- **What this is not.** Martin R. Albrecht, Rachel Player and Sam Scott, “On the Concrete Hardness of Learning with Errors,” Journal of Mathematical Cryptology, vol. 9, no. 3, 2015, pp. 169–203. [doi:10.1515/jmc-2015-0016](https://doi.org/10.1515/jmc-2015-0016). What this is not: Collects the known algorithms for solving LWE and the resources each needs, reviews lattice reduction, and gives concrete estimates for families of LWE instances, with a Sage module for computing them: the kind of security estimate this lab’s toy parameters (n = 4, q = 2^26) do not have.
+
+<!-- END GENERATED FURTHER READING -->
+
 ## Related Demos
 
-- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) — pairing-based ABE (FAME): policies that are formulas.
-- [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) — attribute-hiding predicate encryption, the question this lab's Eval_ct cannot answer.
-- [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) — GPV trapdoors and dual-Regev identity-based encryption.
-- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) — why deterministic trapdoor inversion leaks the trapdoor.
-- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/) — inner-product functional encryption.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/)
+- [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/)
+- [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/)
+- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/)
+- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

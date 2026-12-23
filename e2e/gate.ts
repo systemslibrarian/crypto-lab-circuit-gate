@@ -469,7 +469,7 @@ export async function boot(page: Page): Promise<void> {
   await expect(page.locator('#policy-second')).toBeDisabled();
   await expect(page.locator('#decrypt-force')).toBeDisabled();
   await expect(page.locator('#student-code')).toBeVisible();
-  await expect(page.locator('#lecture-reading li')).toHaveCount(5);
+  await expect(page.locator('#further-reading li')).toHaveCount(8);
   await expect(page.locator('details.disclose[open]')).toHaveCount(0);
 
   await settle(page);

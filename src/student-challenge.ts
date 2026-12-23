@@ -5,7 +5,6 @@ import starter from '../python/starters/build.py?raw';
 import solution from '../python/solutions/tree.py?raw';
 import type { BoolGate } from './abe/circuit';
 import { MAX_GATES, createParityChallenge } from './challenge/parity-build';
-import { withReading } from './reading';
 
 export const PYTHON_STARTER = starter;
 export const PYTHON_SOLUTION = solution;
@@ -21,12 +20,19 @@ const exercise: StudentExercise<BoolGate[]> = {
     explanation:
       'Each trial runs a fresh BGG+14 setup, issues a real key for your circuit and decrypts a fresh message under all 16 attribute vectors. Success means exactly the 8 odd-parity vectors decrypted, bit for bit.',
   },
-  card: withReading('challenge', {
+  card: {
     construction: 'BGG+14 key-policy ABE at toy parameters (n = 4, m = 112, q = 2^26), MP12 trapdoors, the same code as the live lab.',
     game: 'Write a circuit for odd parity of four attributes. The checker issues a real key for f = 1 − P and decrypts under every attribute vector.',
     budget: 'No oracle calls. One fresh setup, one key and 16 encryptions per trial.',
     predict: 'The starter computes the right function and should still lose every trial; the balanced tree should win every trial.',
-  }),
+    // The card's reading note and link, as the shared withReadingNotes helper wrote them
+    // before the Further reading list moved to src/reading.json (BGG+14 is listed there
+    // for the Challenge).
+    notes: [
+      'Read: Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556. Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts.',
+    ],
+    links: [{ href: 'https://doi.org/10.1007/978-3-642-55220-5_30', label: 'Boneh et al. (2014), via its DOI' }],
+  },
   starter: 'function build_input() { return new Uint8Array([3, 0, 1, 3, 2, 4, 3, 3, 5]); }',
   python: {
     starter,

@@ -6,7 +6,7 @@
   "description": "Key-policy ABE for circuits (BGG+14 key-homomorphic LWE, MP12 gadget trapdoors) at toy parameters.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -16,7 +16,9 @@
     "test:mutations": "node scripts/mutations.mjs",
     "test:python": "cd python && python3 -m unittest discover -s tests",
     "fixtures:update": "UPDATE_FIXTURES=1 vitest run src/fixtures.test.ts",
-    "sweep": "SWEEP=1 vitest run src/sweep.test.ts --reporter=verbose"
+    "sweep": "SWEEP=1 vitest run src/sweep.test.ts --reporter=verbose",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

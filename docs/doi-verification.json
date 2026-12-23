@@ -1,13 +1,16 @@
 {
   "checkedUtc": "2026-12-21T15:21:21.829179+00:00",
   "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
-  "sectionSelector": "#lecture-reading",
+  "sectionSelector": "#further-reading",
   "displayOrder": [
     "CL635",
     "CL15494",
     "CL9906",
     "CL10320",
-    "EP2013-0337"
+    "CL15464",
+    "EP2013-0541",
+    "EP2013-0337",
+    "EP2015-0046"
   ],
   "records": [
     {
@@ -142,6 +145,68 @@
       "catalogRowAtCheck": 33733,
       "sourcePaperId": "CL10320",
       "displayCitation": "Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206"
+    },
+    {
+      "doi": "10.1007/11761679_17",
+      "title": "Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures",
+      "authors": [
+        "Phong Q. Nguyen",
+        "Oded Regev"
+      ],
+      "year": 2006,
+      "venue": "Advances in Cryptology – EUROCRYPT 2006 (Lecture Notes in Computer Science)",
+      "pages": "271–288",
+      "officialSource": "https://doi.org/10.1007/11761679_17",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_17",
+      "catalogId": "CL15464",
+      "sourcePaperId": "CL15464",
+      "displayCitation": "Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288.",
+      "catalogTitleAtCheck": "Learning a Parallelepiped - Cryptanalysis of GGH and NTRU Signatures",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row, whose venue is Advances in Cryptology – EUROCRYPT 2006; the row has no year or authors, and OpenAlex gives 2006 and first author Phong Q. Nguyen (written Nguyễn there). OpenAlex has no abstract, so the note says only what the title states about the paper and connects it to Exhibit 3."
+    },
+    {
+      "doi": "10.1145/2554797.2554799",
+      "title": "Lattice-Based FHE as Secure as PKE",
+      "authors": [
+        "Zvika Brakerski",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2014,
+      "venue": "Proceedings of the 5th Conference on Innovations in Theoretical Computer Science (ITCS 2014)",
+      "pages": "1–12",
+      "officialSource": "https://doi.org/10.1145/2554797.2554799",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2554797.2554799",
+      "catalogId": "EP2013-0541",
+      "sourcePaperId": "EP2013-0541",
+      "displayCitation": "Zvika Brakerski and Vinod Vaikuntanathan, “Lattice-Based FHE as Secure as PKE,” Proceedings of the 5th Conference on Innovations in Theoretical Computer Science, 2014, pp. 1–12.",
+      "catalogTitleAtCheck": "Lattice-Based FHE as Secure as PKE",
+      "catalogYearAtCheck": 2013,
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author Zvika Brakerski matched the Master Catalog row. The row gives 2013, the year of its ePrint report (2013/541); OpenAlex gives 2014 for this DOI, the ITCS 2014 proceedings, so the citation says 2014. The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1515/jmc-2015-0016",
+      "title": "On the concrete hardness of Learning with Errors",
+      "authors": [
+        "Martin R. Albrecht",
+        "Rachel Player",
+        "Sam Scott"
+      ],
+      "year": 2015,
+      "venue": "Journal of Mathematical Cryptology",
+      "volume": "9",
+      "issue": "3",
+      "pages": "169–203",
+      "officialSource": "https://doi.org/10.1515/jmc-2015-0016",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/jmc-2015-0016",
+      "catalogId": "EP2015-0046",
+      "sourcePaperId": "EP2015-0046",
+      "displayCitation": "Martin R. Albrecht, Rachel Player and Sam Scott, “On the Concrete Hardness of Learning with Errors,” Journal of Mathematical Cryptology, vol. 9, no. 3, 2015, pp. 169–203.",
+      "catalogTitleAtCheck": "On the concrete hardness of Learning with Errors",
+      "catalogYearAtCheck": 2015,
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year 2015 and first author Martin R. Albrecht matched the Master Catalog row. The note follows the OpenAlex abstract."
     }
   ],
   "otherReferences": [

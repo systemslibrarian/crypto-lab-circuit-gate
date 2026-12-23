@@ -39,7 +39,6 @@ import { secureRandom } from './lwe/rand';
 import { openRecord, sealRecord } from './record';
 import { byId, errorNote, esc, kv, ms, retiredNote, verdict } from './ui/dom';
 import { mountCircuitChallenge } from './student-challenge';
-import { readingSectionMarkup } from './reading';
 
 const rng = secureRandom;
 
@@ -779,7 +778,6 @@ function mount(): void {
     byId<HTMLButtonElement>('decrypt-force').disabled = true;
   };
 
-  byId('lecture-reading').innerHTML = readingSectionMarkup();
   mountCircuitChallenge(byId('challenge'));
 }
 
