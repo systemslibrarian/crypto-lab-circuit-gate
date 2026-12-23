@@ -39,6 +39,7 @@ import { secureRandom } from './lwe/rand';
 import { openRecord, sealRecord } from './record';
 import { byId, errorNote, esc, kv, ms, retiredNote, verdict } from './ui/dom';
 import { mountCircuitChallenge } from './student-challenge';
+import { mountExhibitStrip } from './ui/exhibit-strip';
 
 const rng = secureRandom;
 
@@ -779,6 +780,7 @@ function mount(): void {
   };
 
   mountCircuitChallenge(byId('challenge'));
+  mountExhibitStrip();
 }
 
 mount();
