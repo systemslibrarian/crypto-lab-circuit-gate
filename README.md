@@ -71,8 +71,9 @@ for one page session; there is no backend.
 8. **What this is not** — what is real, what is not claimed, and the lab's design choices.
 9. **Challenge** — write `build_input() -> bytes`: a circuit for odd parity of four attributes,
    3 bytes per gate. Every trial runs a fresh setup, issues a real key and decrypts under all 16
-   attribute vectors; it wins only if exactly the 8 odd-parity vectors decrypt. The starter
-   computes parity correctly and loses on noise; a balanced tree wins.
+   attribute vectors; it wins only if the circuit accepts exactly the 8 odd-parity vectors and all
+   8 decrypt bit for bit. The starter computes parity correctly and loses on noise; a balanced tree
+   wins. The Python kit (`python/`) plays the same game with a noise model instead of the real keys.
 
 **Further reading** follows the exhibits: eight works, each labelled with the exhibits it supports
 (listed under [Further Reading](#further-reading) below).
@@ -134,7 +135,7 @@ Python kit for the Challenge (standard library only):
 
 ```bash
 npm run test:python
-cd python && python3 run_game.py solutions/tree.py --trials 3
+cd python && python3 run_game.py solutions/tree.py --trials 10
 ```
 
 ## Further Reading
@@ -174,7 +175,7 @@ npm run test:python      # Python kit + an independent Eval_pk model
 npm run build
 npm run test:a11y        # axe WCAG A/AA gate, every state driven, desktop and 380px
 npm run test:claims      # does the page tell the truth; Challenge; Further reading
-npm run test:mutations   # 13 mutants of verdict-owning conditions; each must be killed
+npm run test:mutations   # 19 mutants of verdict-owning conditions; each must be killed
 npm run sweep            # the seeded noise measurement behind the table below
 ```
 
@@ -188,14 +189,19 @@ npm run sweep            # the seeded noise measurement behind the table below
   documented seeded stream and recomputes every truth table and Eval_pk's `B_f` with its own code,
   matching `python/fixtures/eval_pk.json`. The fixtures are self-generated
   (`npm run fixtures:update`), not external vectors.
+- **Challenge on the page and in the kit:** `python/fixtures/decisions.json` lists circuits, results,
+  refusals and their exact words; the Vitest suite and `python/tests/test_kit.py` both read it. The
+  kit runs the student's program in a separate Python process, so it cannot reach the checker.
 - **Claims suite (`e2e/claims.spec.ts`):** expected values computed in the test from the page's own
   inputs: shapes, truth sets, gate values, the key equation's first entries against `D`, decryption
   and refusal per attribute vector, binding and collusion, the depth ledger; every fail-closed path,
   retirement, the no-op guard and the negative claims.
 - **Mutations (`scripts/mutations.mjs`):** the product's `G⁻¹` input on each side, the `v_b`
   scaling, the constant shift, the `f(x) ≠ 0` early return, the rounding threshold, a deterministic
-  sampler, both Challenge win conditions, and four page-level mechanisms. All 13 are killed by their
-  named owning tests; the last run is in `mutation-evidence.json`.
+  sampler, the Challenge's target, win rule, randomness, explanation and format (8), and four
+  page-level mechanisms. Each must be killed by its named owning test. CI runs the 15 unit-level
+  mutants on every push; `mutation-evidence.json` is the last full run, from 2026-12-17, when there
+  were 13.
 - **Accessibility gate:** axe-core WCAG A/AA plus measured text and non-text contrast, control
   names, scroller reachability, focus targets and reflow, at desktop width and 380px.
 - **Accuracy notes:** `docs/accuracy-findings.md`, including the SampleLeft/SampleRight naming and

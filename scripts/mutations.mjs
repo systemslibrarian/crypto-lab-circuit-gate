@@ -60,11 +60,31 @@ const MUTANTS = [
 
   // ── The Challenge (Tier B: the win check) ──────────────────────────────
   ['Challenge: any matching vector wins', [['src/challenge/parity-build.ts',
-    'results.every((r) => r.decrypted === r.target)', 'results.some((r) => r.decrypted === r.target)']],
+    'results.every((r) => r.accepted === r.target && r.decrypted === r.target)', 'results.some((r) => r.accepted === r.target && r.decrypted === r.target)']],
     'unit', 'src/challenge/parity-build.test.ts', 'rejects a target vector that did not decrypt'],
   ['Challenge: incomplete sweep accepted', [['src/challenge/parity-build.ts',
     'results.length === 16 && results.every', 'results.length > 0 && results.every']],
     'unit', 'src/challenge/parity-build.test.ts', 'rejects an incomplete sweep'],
+  ['Challenge: a policy that accepts everyone can win', [['src/challenge/parity-build.ts',
+    'r.accepted === r.target && r.decrypted === r.target', 'r.decrypted === r.target']],
+    'unit', 'src/challenge/parity-build.test.ts', 'a policy that accepts everyone loses'],
+  ['Challenge: garbled messages count as decrypted', [['src/challenge/parity-build.ts',
+    '!d.refused && d.bits!.every((b, j) => b === mu[j])', '!d.refused']],
+    'unit', 'src/challenge/parity-build.test.ts', 'the same chain with the deep wire second loses on noise'],
+  ['Challenge: the target is even parity', [['src/challenge/parity-build.ts',
+    '% 2 === 1;', '% 2 === 0;']],
+    'unit', 'src/challenge/parity-build.test.ts', 'the target is odd parity'],
+  ['Challenge: every trial uses one fixed seed', [
+    ['src/challenge/parity-build.ts', "import { secureRandom, type RandomSource }", "import { seededRandom, type RandomSource }"],
+    ['src/challenge/parity-build.ts', 'rng: RandomSource = secureRandom): TrialResult[]', "rng: RandomSource = seededRandom('fixed')): TrialResult[]"],
+    ['src/challenge/parity-build.ts', 'createParityChallenge(rng: RandomSource = secureRandom)', "createParityChallenge(rng: RandomSource = seededRandom('fixed'))"],
+  ], 'unit', 'src/challenge/parity-build.test.ts', 'draws every trial from crypto.getRandomValues'],
+  ['Challenge: a noise loss is reported as a wrong policy', [['src/challenge/parity-build.ts',
+    'const rightPolicy = acceptedOdd === 8 && acceptedEven === 0;', 'const rightPolicy = acceptedOdd !== 8;']],
+    'unit', 'src/challenge/parity-build.test.ts', 'chain, deep wire second, as in the starter: too_much_noise'],
+  ['Challenge: a NOT gate ignores its third byte', [['src/challenge/parity-build.ts',
+    'if (raw[k + 2] !== 0) throw', 'if (false) throw']],
+    'unit', 'src/challenge/parity-build.test.ts', 'refuses the same answers with the same words'],
 
   // ── Page verdicts, owned by the claims suite ───────────────────────────
   ['page: key target uses D + B_f R_bot', [['src/abe/bgg.ts',

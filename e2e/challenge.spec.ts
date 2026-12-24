@@ -4,6 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const SOLUTION = readFileSync(new URL('../python/solutions/tree.py', import.meta.url), 'utf8');
 const STARTER = readFileSync(new URL('../python/starters/build.py', import.meta.url), 'utf8');
+const DECISIONS = JSON.parse(readFileSync(new URL('../python/fixtures/decisions.json', import.meta.url), 'utf8')) as {
+  results: Record<'won' | 'too_much_noise' | 'wrong_policy', { title: string }>;
+  circuits: { bytes: number[]; accepted_odd: number; accepted_even: number }[];
+};
 
 async function runBatch(page: Page, source: string, trials: number): Promise<number> {
   await page.locator('#student-code').fill(source);
@@ -40,15 +44,30 @@ test.describe('Python Circuit Gate parity-build Challenge', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./#challenge');
     expect(await runBatch(page, SOLUTION, 10)).toBe(10);
+    await expect(page.locator('#student-trial')).toContainText(DECISIONS.results.won.title);
+    await expect(page.locator('#student-trial')).toContainText('Depth 2; worst decryption noise');
     const firstId = await page.locator('#student-state').getAttribute('data-run-id');
     await page.locator('#student-code').dispatchEvent('input');
     await expect(page.locator('#student-state')).toHaveAttribute('data-run-id', firstId!);
     expect(await runBatch(page, STARTER, 10)).toBe(0);
+    await expect(page.locator('#student-trial')).toContainText(DECISIONS.results.too_much_noise.title);
+    await expect(page.locator('#student-trial')).toContainText('Depth 3; worst decryption noise');
     await page.locator('#student-code').fill('def build_input() -> bytes:\n    return [3, 0, 1]\n');
     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'retired');
     await page.locator('#student-run').click();
     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 240_000 });
     await expect(page.locator('#student-state')).toContainText('must return bytes');
+  });
+
+  test('a policy that accepts everyone loses, and the panel does not give the answer away', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./#challenge');
+    await expect(page.locator('#student-card')).toContainText('do you expect to keep the noise under q/4');
+    await expect(page.locator('#student-card')).not.toContainText('balanced tree');
+    const all = DECISIONS.circuits.find((c) => c.accepted_odd === 8 && c.accepted_even === 8)!;
+    expect(await runBatch(page, `def build_input() -> bytes:\n    return bytes([${all.bytes.join(', ')}])\n`, 10)).toBe(0);
+    await expect(page.locator('#student-trial')).toContainText(DECISIONS.results.wrong_policy.title);
+    await expect(page.locator('#student-trial')).toContainText('accepts 8 of the 8 odd-parity vectors and 8 of the 8 even-parity vectors');
   });
 
   test('Challenge and Further reading have zero axe violations', async ({ page }) => {
