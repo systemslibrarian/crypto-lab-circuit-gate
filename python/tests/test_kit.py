@@ -3,10 +3,12 @@ import io
 import json
 import math
 import pathlib
+import random
 import secrets
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -97,7 +99,10 @@ class PageAndKitDecideAlike(unittest.TestCase):
 
     def test_a_policy_that_accepts_everyone_loses_though_only_odd_vectors_decrypt(self):
         case = next(c for c in DECISIONS["circuits"] if (c["accepted_odd"], c["accepted_even"]) == (8, 8))
-        outcome = oracle.create_game().finish(bytes(case["bytes"]))
+        # A fixed random stream, as in the page's test: with fresh noise, an even vector decrypts by luck in about 1 trial of 100.
+        fixed = random.Random(1)
+        with mock.patch.object(model, "secrets", types.SimpleNamespace(randbelow=fixed.randrange, randbits=fixed.getrandbits)):
+            outcome = oracle.create_game().finish(bytes(case["bytes"]))
         self.assertEqual((outcome.record["odd_parity_decrypted"], outcome.record["even_parity_decrypted"]), (8, 0))
         self.assertFalse(outcome.won)
 
