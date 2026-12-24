@@ -78,3 +78,19 @@ Challenge uses the shared component's Build entry point, `build_input() -> bytes
 gate, and fixes the target to odd parity over four attributes. Parity was chosen because two
 circuits for it compute the same function with different noise (finding 4): the starter fails and
 the balanced tree passes.
+
+## 8. The trapdoor text corrected against GPV08 and MP12 (2026-12-24)
+
+- *Gentry, Peikert and Vaikuntanathan* (`CL10320`, §6, §7 and §1.1.2): the page and README said that a sampler
+  which always returns the same preimage leaks the trapdoor. GPV08 do return the same key each time for one
+  identity. What leaks, in GGH, is the shape of a nearby lattice point found by plain rounding with the secret
+  basis. The sentence, its README entry and the Further reading note now say that.
+- *The same paper* (§1.1.1 and Theorem 4.1): the sampler hides the shape of the basis only when the Gaussian is
+  wide enough, and its width still depends on the length of the Gram-Schmidt vectors. The note now has both
+  conditions.
+- *Micciancio and Peikert* (`CL9906`, §4.1 and §5.4): the page blamed floating point and small dimensions for the
+  sampler's unverified distribution. The Gaussian widths used here are also below what the proofs ask for, as
+  `src/lwe/params.ts` already said of the gadget sampler. The page, README and code comments now say so. The
+  power-of-two sampler is §4.1, not §4.2, and `mbar` near n log q is the paper's statistical version (§5.2).
+
+No parameter, algorithm, test vector or measured number changed.

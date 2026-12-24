@@ -390,7 +390,7 @@ async function runPolicySecond(): Promise<void> {
   byId('policy-result').insertAdjacentHTML(
     'beforeend',
     `<div class="verdict-row">${verdict('keys-differ', differ && solves ? 'ok' : 'fail', differ && solves ? 'A second key for the same policy differs and also solves the equation' : 'The second key is identical or wrong')}</div>` +
-      `<p>The sampler is randomised. A deterministic inversion of the trapdoor would give the same key every time and leak the trapdoor; ` +
+      `<p>The sampler is randomised. Plain rounding with the trapdoor, as in GGH, would give keys whose shape leaks the trapdoor; ` +
       `see the GGH Trapdoor lab. At this size the output distribution is not verified to be the one the proofs need.</p>`,
   );
 }
@@ -715,12 +715,12 @@ function renderHonesty(): string {
     `<li>HKDF-SHA-256 and AES-256-GCM from WebCrypto for the record wrapper, checked against RFC 5869 and Wycheproof vectors.</li>` +
     `</ul></div><div><h3>Not claimed</h3><ul>` +
     `<li><strong>No security level.</strong> n = ${N}, m = ${M}, q = 2^${LOG_Q} are toy parameters chosen so the page is fast and the depth budget is visible. There is no security estimate.</li>` +
-    `<li><strong>Toy sampler.</strong> The preimage sampler is randomised, but its floating-point perturbation and small dimensions mean its output distribution is not verified to be the one the proofs need.</li>` +
+    `<li><strong>Toy sampler.</strong> The preimage sampler is randomised, but its Gaussian widths are smaller than MP12’s proof asks for and its perturbation uses floating point, so its output distribution is not the one the proofs need.</li>` +
     `<li><strong>No attribute hiding.</strong> Attributes are public, as in all key-policy ABE.</li>` +
     `<li><strong>No adaptive security.</strong> BGG+14 prove selective security; nothing here re-proves it.</li>` +
     `<li>No constant-time code, no CCA claim; the AES-GCM wrapper is this lab’s adaptation and no theorem covers it.</li>` +
     `<li>Not built: GVW13’s recoding, BGG+14’s key delegation (§5.1), their multilinear-map and garbling results (§6–7), ciphertext-policy lattice ABE, and unbounded depth.</li>` +
-    `<li>Design choices of this lab, stated: small integer weights scale directly (BGG+14 use G⁻¹(αG)); constants are a public-key shift; mbar = ${MBAR} instead of about n log q, for noise headroom.</li>` +
+    `<li>Design choices of this lab, stated: small integer weights scale directly (BGG+14 use G⁻¹(αG)); constants are a public-key shift; mbar = ${MBAR} instead of about n log q (MP12’s statistical version), for noise headroom.</li>` +
     `</ul></div></div></section>`
   );
 }

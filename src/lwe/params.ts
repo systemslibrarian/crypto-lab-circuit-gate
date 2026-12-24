@@ -21,7 +21,7 @@ export const HALF_Q = Q / 2; // ceil(q/2), q even
 export const QUARTER_Q = Q / 4; // the decryption margin
 export const NK = N * LOG_Q; // gadget width, 104
 /**
- * Width of the uniform part of A. MP12 take mbar around n log q so that
+ * Width of the uniform part of A. MP12's statistical version takes mbar around n log q so that
  * Abar R is statistically close to uniform, which matters for security and
  * not for correctness. This lab claims no security, and a small mbar keeps
  * the trapdoor T = [R; I] short (largest singular value about 8 instead of
@@ -33,7 +33,7 @@ export const ELL = 4; // attributes in the public key
 
 /** Standard deviation of the LWE errors e0, e1 (tiny, for headroom; toy only). */
 export const SIGMA_E = 0.5;
-/** Standard deviation of the gadget sampler SampleG (MP12 §4.2, q = 2^k). Below
+/** Standard deviation of the gadget sampler SampleG (MP12 §4.1, q = 2^k). Below
  * the smoothing parameter at this size: correct preimages, unverified distribution. */
 export const SIGMA_G = 1.5;
 /** Standard deviation of the randomised rounding of the perturbation (MP12 §5.4). */

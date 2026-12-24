@@ -7,17 +7,18 @@
  *              trapdoor (MP12 §5.2, tag H = I).
  *   SampleG:   for q = 2^k, sample z with <g, z> = u mod q coordinate by
  *              coordinate, z_i from the discrete Gaussian on 2Z + (u_i mod 2)
- *              (MP12 §4.2; the bit-by-bit form of Genise–Micciancio).
+ *              (MP12 §4.1).
  *   SamplePre: MP12 §5.4. Draw a perturbation p with covariance
  *              s^2 I - sigma_g^2 T T^T, set w = u - A p, z = SampleG(w), and
  *              output x = p + T z. Then A x = A p + G z = u.
  *
  * The perturbation is what stops x from leaking T. Its continuous part is
  * drawn with a floating-point Cholesky factor and then rounded with a
- * randomised discrete Gaussian, as MP12 describes. Floating point and toy
- * dimensions mean the output distribution is NOT verified to be the one the
- * proofs need; the page says so. The sampler is randomised throughout:
- * deterministic inversion would leak the trapdoor.
+ * randomised discrete Gaussian, as MP12 describes. The widths used here are
+ * smaller than MP12's proof asks for, and the perturbation is floating point,
+ * so the output distribution is NOT the one the proofs need; the page says
+ * so. The sampler is randomised throughout: plain rounding with the trapdoor,
+ * as in GGH, gives outputs whose shape leaks it.
  */
 import { LOG_Q, M, MBAR, N, NK, SIGMA_G, SIGMA_R, modq } from './params';
 import { mulSmall, uniform, zeros, hcat, sub, mulVec, type Mat } from './matrix';

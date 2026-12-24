@@ -29,7 +29,7 @@
     "doi": "10.1145/1374376.1374407",
     "catalogId": "CL10320",
     "checkedUtc": "2026-12-17",
-    "note": "Build a policy circuit: The abstract and introduction: the Gaussian sampler’s output distribution is oblivious to the particular basis it was given, the property that stops sampled keys from revealing the trapdoor."
+    "note": "Build a policy circuit: The abstract and introduction: when the Gaussian is wide enough for the basis, the sampler’s output depends only on the length of the basis’s Gram-Schmidt vectors and not on its shape, the property that stops sampled keys from revealing the trapdoor."
   },
   {
     "label": "Build a policy circuit",
@@ -37,7 +37,7 @@
     "doi": "10.1007/11761679_17",
     "catalogId": "CL15464",
     "checkedUtc": "2026-12-23",
-    "note": "Build a policy circuit: Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped, as its title says; read it beside this exhibit’s second key, whose text warns that a deterministic inversion of the trapdoor would give the same key every time and leak the trapdoor, and beside the Gentry, Peikert and Vaikuntanathan entry above, whose sampler’s output does not depend on the basis it was given."
+    "note": "Build a policy circuit: Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped, as its title says; read it beside this exhibit’s second key, whose text warns that plain rounding with the trapdoor gives keys whose shape leaks it, and beside the Gentry, Peikert and Vaikuntanathan entry above, whose sampler hides the shape of the basis it was given."
   },
   {
     "label": "The depth budget, Challenge",
