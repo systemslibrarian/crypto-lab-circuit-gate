@@ -177,7 +177,7 @@ try {
         throw new Error(`${name}: production build did not change`);
       }
       const r = owner(runner, testFile, test);
-      const out = r.stdout + r.stderr;
+      const out = (r.stdout + r.stderr).replace(/\x1b\[[0-9;]*m/g, '');
       const killed = r.status !== 0 && out.includes(test.slice(0, 30));
       if (!killed) throw new Error(`SURVIVED: ${name} — owner "${test}" stayed green\n${out.slice(-4000)}`);
       evidence.mutants.push({ name, files: [...originals.keys()], owner: test, killed: true });
